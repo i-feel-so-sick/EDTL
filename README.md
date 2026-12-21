@@ -6,7 +6,7 @@
   <img src="https://img.shields.io/badge/Java-21-ED8B00?style=flat&logo=openjdk&logoColor=white" alt="Java 21" />
   <img src="https://img.shields.io/badge/Xtext-2.44.0-4B8BBE?style=flat" alt="Xtext 2.44.0" />
   <img src="https://img.shields.io/badge/Gradle-8.14.3-02303A?style=flat&logo=gradle&logoColor=white" alt="Gradle 8.14.3" />
-  <img src="https://img.shields.io/badge/Maven-3.9.9%2B-C71A36?style=flat&logo=apachemaven&logoColor=white" alt="Maven 3.9.9+" />
+  <img src="https://img.shields.io/badge/Maven-3.9.16-C71A36?style=flat&logo=apachemaven&logoColor=white" alt="Maven 3.9.16" />
   <img src="https://img.shields.io/badge/Tycho-5.0.4-2C2255?style=flat&logo=eclipseide&logoColor=white" alt="Tycho 5.0.4" />
   <img src="https://img.shields.io/badge/JUnit-6.0.1-25A162?style=flat" alt="JUnit 6.0.1" />
   <br>
@@ -23,9 +23,9 @@
 
 ## О проекте
 
-EDTL - язык формальной спецификации событийно-ориентированных требований к системам управления, ориентированный на применение методов динамической верификации.
+EDTL — язык формальной спецификации событийно-ориентированных требований к системам управления, ориентированный на применение методов динамической верификации.
 
-Работа со спецификациями предусмотрена в веб-среде Eclipse Theia и настольной среде Eclipse IDE.
+Работа со спецификациями предусмотрена в настольной среде Eclipse IDE и веб-среде Eclipse Theia.
 
 ## Структура языка
 
@@ -65,23 +65,27 @@ END_REQ
 
 Проект EDTL состоит из четырёх основных компонентов:
 
-- Ядро языка - обработка спецификаций EDTL и преобразование в LTL.
-- Языковой сервер - предоставление языковых сервисов через протокол LSP.
-- Веб-среда разработки - интерфейс для работы со спецификациями на основе Eclipse Theia.
-- Настольная интеграция - редактор EDTL и языковые сервисы на основе Xtext и Eclipse IDE.
+- Ядро языка — обработка спецификаций EDTL и преобразование в LTL.
+- Языковой сервер — предоставление языковых сервисов через протокол LSP.
+- Настольная интеграция — редактор EDTL и языковые сервисы на основе Xtext и Eclipse IDE.
+- Веб-среда разработки — интерфейс для работы со спецификациями на основе Eclipse Theia.
 
-Gradle применяется для сборки ядра, запуска автоматических тестов и формирования языкового сервера. 
+<p align="center">
+  <img src="assets/architecture.png" alt="Архитектура EDTL: сборка через Gradle и Maven/Tycho, веб-среда Eclipse Theia и настольная среда Eclipse IDE" width="1000" />
+</p>
 
-Maven/Tycho применяется для сборки плагинов настольной среды Eclipse.
+Gradle применяется для сборки ядра, запуска автоматических тестов и формирования языкового сервера. Maven/Tycho применяется для сборки OSGi-плагинов настольной среды, а Eclipse PDE — для запуска второго экземпляра Eclipse с подключённым редактором EDTL.
 
 <details>
-<summary><strong>Полное файловое дерево проекта</strong></summary>
+<summary>Полное файловое дерево проекта</summary>
 
 <p align="center">
   <a href="assets/project-tree.png">
-    <img src="assets/project-tree.png" alt="Полное файловое дерево EDTL с описанием файлов" />
+    <img src="assets/project-tree.png" alt="Файловое дерево EDTL с описанием исходных файлов и ресурсов README" />
   </a>
 </p>
+
+В дереве показаны файлы репозитория без генерируемого кода, результатов сборки и локальных рабочих областей.
 
 </details>
 
@@ -89,56 +93,122 @@ Maven/Tycho применяется для сборки плагинов наст
 
 ### Загрузка проекта
 
-Установите Git for Windows и выполните в Git Bash:
+Установите [Git for Windows](https://git-scm.com/download/win) и выполните в Git Bash:
 
 ```bash
 git clone https://github.com/i-feel-so-sick/EDTL.git
 cd EDTL
 ```
 
-### Настольная версия (Eclipse IDE)
+Также можно скачать архив репозитория (Code → Download ZIP) и распаковать его. Git в этом случае не требуется.
+
+Для первой сборки и загрузки зависимостей требуется подключение к интернету.
+
+### Настольная версия — Eclipse IDE
 
 #### 1. Системные требования
 
-- JDK 21;
-- Eclipse IDE for Java and DSL Developers 2026-09 с установленными Xtext и Plug-in Development Environment (PDE).
+Для запуска на Windows 10/11 необходимо установить:
 
-#### 2. Подготовка проекта
+- [JDK 21](https://adoptium.net/temurin/releases/?version=21);
+- [Eclipse IDE for Java and DSL Developers 2026-09](https://www.eclipse.org/downloads/packages/release/2026-09/r/eclipse-ide-java-and-dsl-developers) с Xtext и Plug-in Development Environment (PDE);
+- [Apache Maven 3.9.16](https://maven.apache.org/download.cgi) — для сборки из командной строки (рекомендуемый способ подготовки проекта).
+
+Если PDE отсутствует, установите его через Help → Install New Software из репозитория Eclipse 2026-09.
+
+Для настольной версии Docker, WSL и Node.js не требуются. Maven/Tycho и Eclipse PDE используют одну целевую платформу. Сами плагины можно запускать из Eclipse без отдельной установки Maven, выполняя генерацию Xtext вручную.
+
+#### 2. Сборка через Maven/Tycho
+
+Скачайте бинарный архив Maven (Binary zip archive), распакуйте его и настройте системные переменные среды Windows. Например:
+
+| Переменная | Значение |
+| --- | --- |
+| `JAVA_HOME` | `C:\Program Files\Java\jdk-21` |
+| `MAVEN_HOME` | `C:\Tools\apache-maven-3.9.16` |
+
+Укажите фактические пути к установленным JDK и Maven, без каталога `bin`. Добавьте в системную переменную `Path` две отдельные записи:
+
+```text
+%JAVA_HOME%\bin
+%MAVEN_HOME%\bin
+```
+
+Откройте новое окно PowerShell и проверьте установку:
+
+```powershell
+java -version
+mvn -version
+```
+
+Убедитесь, что Maven использует JDK 21 и имеет версию 3.9.16. Для данной версии Tycho рекомендуется использовать проверенную ветку Maven 3.9.x, а не 3.10.x.
+
+Перейдите из корневого каталога EDTL в `xtext` и выполните сборку (при закрытом Eclipse):
+
+```powershell
+cd xtext
+mvn clean package
+```
+
+Команду необходимо выполнять непосредственно из каталога `xtext`. Maven/Tycho сгенерирует языковую инфраструктуру Xtext и соберёт плагины для Eclipse. Успешная сборка завершается сообщением `BUILD SUCCESS`. В v0.2 сборка проверена на Windows с Java 21, Maven 3.9.16 и Tycho 5.0.4: все пять проектов Maven завершили сборку успешно.
+
+Если Maven не может загрузить зависимости, проверьте доступность Maven Central и репозитория Eclipse. При использовании прокси настройте его для Maven в пользовательском файле `%USERPROFILE%\.m2\settings.xml`, не добавляя локальные сетевые настройки в репозиторий.
+
+#### 3. Подготовка проекта в Eclipse
+
 1. Запустите Eclipse IDE и выберите рабочую область (workspace) вне каталога исходного кода EDTL.
 2. Откройте Window → Preferences → Java → Installed JREs. Добавьте JDK 21 и назначьте его для JavaSE-21 в разделе Execution Environments.
 3. Откройте File → Import → General → Existing Projects into Workspace.
-4. В поле Select root directory укажите каталог EDTL/xtext, включите Search for nested projects и выберите следующие проекты:
-   - su.nsk.iae.edtl;
-   - su.nsk.iae.edtl.ide;
-   - su.nsk.iae.edtl.ui;
-   - su.nsk.iae.edtl.target.
+4. В поле Select root directory укажите каталог `EDTL/xtext`, включите Search for nested projects и выберите четыре проекта:
+
+   - `su.nsk.iae.edtl`;
+   - `su.nsk.iae.edtl.ide`;
+   - `su.nsk.iae.edtl.ui`;
+   - `su.nsk.iae.edtl.target`.
+
 5. Оставьте Copy projects into workspace выключенным и нажмите Finish.
-6. В проекте su.nsk.iae.edtl.target откройте файл su.nsk.iae.edtl.target.target. Дождитесь загрузки зависимостей и выберите Set as Target Platform.
+6. В проекте `su.nsk.iae.edtl.target` откройте файл `su.nsk.iae.edtl.target.target`. Дождитесь загрузки зависимостей и выберите Set as Active Target Platform (или Set as Target Platform).
 
-#### 3. Генерация языковой инфраструктуры
-1. В проекте su.nsk.iae.edtl откройте файл src/su/nsk/iae/edtl/Edtl.xtext.
+Если сборка через Maven уже успешно завершена, повторная генерация Xtext не требуется.
+
+#### 4. Генерация языковой инфраструктуры
+
+Этот шаг выполняется, если сборка Maven не проводилась или необходимо заново сгенерировать код после изменения грамматики.
+
+1. В проекте `su.nsk.iae.edtl` откройте файл `src/su/nsk/iae/edtl/Edtl.xtext`.
 2. Нажмите правой кнопкой мыши в редакторе грамматики и выберите Run As → Generate Xtext Artifacts.
-3. Дождитесь завершения генерации (сообщение Done в Console).
-4. Обновите импортированные проекты (F5). Убедитесь, что в модулях ядра, языковых сервисов и UI появились каталоги src-gen.
-5. Включите Project → Build Automatically, выполните Project → Clean и дождитесь завершения сборки.
-До генерации каталоги src-gen отсутствуют — это нормально. Если пункт Generate Xtext Artifacts недоступен, откройте Run → Run Configurations и выберите конфигурацию Generate Edtl (edtl) Language Infrastructure из проекта su.nsk.iae.edtl (каталог .launch).
+3. Дождитесь завершения генерации (сообщение `Done` в Console).
 
-#### 4. Запуск проекта
+Если команда Generate Xtext Artifacts недоступна, откройте Run → Run Configurations → Mwe2 Launch и запустите конфигурацию Generate Edtl (edtl) Language Infrastructure из проекта `su.nsk.iae.edtl` (каталог `.launch`).
+
+После генерации вручную или через Maven:
+
+1. Обновите импортированные проекты (F5). Убедитесь, что в модулях ядра, языковых сервисов и UI появились каталоги `src-gen`.
+2. Включите Project → Build Automatically, выполните Project → Clean и дождитесь завершения сборки.
+3. Проверьте вкладку Problems. Если остались ошибки разрешения зависимостей Maven, выберите Maven → Update Project (Alt+F5), включите Force Update of Snapshots/Releases и дождитесь обновления.
+
+До генерации отсутствие `src-gen` и связанные с ним ошибки компиляции возможны — сгенерированный код не хранится в репозитории.
+
+#### 5. Запуск проекта
+
 1. Откройте Run → Run Configurations.
 2. В разделе Eclipse Application выберите конфигурацию Launch Runtime Eclipse.
-3. Проверьте, что в качестве JRE выбран JDK 21, затем на вкладке Plug-ins выполните Validate Plug-ins.
-4. Нажмите Run.
+3. На вкладке Main убедитесь, что выбрана среда JavaSE-21 и указана отдельная рабочая область `${workspace_loc}/../runtime-EclipseXtext`.
+4. На вкладке Plug-ins выполните Validate Plug-ins. Сообщение No problems were detected означает, что проверка зависимостей плагинов пройдена.
+5. Нажмите Run.
 
-При успешном запуске откроется второй экземпляр Eclipse с подключённым редактором EDTL. Создайте проект и файл .edtl, как описано в разделе «Среда разработки».
+Откроется второй экземпляр Eclipse с подключённым редактором EDTL. Создайте проект и файл `.edtl`, как описано в разделе «Среда разработки».
 
-### Веб-версия (Eclipse Theia)
+### Веб-версия — Eclipse Theia
 
 #### 1. Системные требования
 
 Для запуска на Windows 10/11 через Docker необходимо установить:
 
 - WSL 2;
-- Docker Desktop с поддержкой Docker Compose.
+- [Docker Desktop](https://docs.docker.com/desktop/setup/install/windows-install/) с поддержкой Docker Compose.
+
+Отдельно устанавливать Java, Gradle, Maven, Eclipse и Node.js для веб-версии не требуется: необходимые инструменты включаются в Docker-образ.
 
 #### 2. Подготовка Docker
 
@@ -173,6 +243,8 @@ docker compose version
 docker compose --progress=plain build
 ```
 
+При сборке Docker-образа Gradle запускает автоматические тесты ядра и формирует языковой сервер, после чего собирается веб-приложение Eclipse Theia.
+
 #### 4. Запуск проекта
 
 После успешной сборки выполните:
@@ -184,43 +256,64 @@ docker compose ps
 
 Откройте браузер и перейдите по адресу [http://localhost:3000](http://localhost:3000).
 
+Для остановки используйте `docker compose stop`, для повторного запуска — `docker compose up -d`. Рабочие файлы сохраняются в Docker-томе `edtl-workspaces`.
+
 ## Среда разработки
 
 ### Настольная версия — Eclipse IDE
 
-Настольная интеграция использует редактор Xtext, диагностику Eclipse и встроенный механизм генерации при сборке проекта.
+Редактирование спецификации, подсветка синтаксиса и структура документа (Outline).
 
-В запущенном экземпляре Eclipse создайте обычный проект через File → New → Project → General → Project. Добавьте к нему поддержку Xtext: при первом открытии файла `.edtl` подтвердите предложение добавить Xtext nature либо выберите Configure → Add Xtext Nature в контекстном меню проекта.
+<p align="center">
+  <img src="assets/desktop-editor.webp" alt="Редактор спецификации EDTL в Eclipse IDE" />
+</p>
+
+Диагностика неизвестного идентификатора.
+
+<p align="center">
+  <img src="assets/desktop-diagnostics.webp" alt="Ошибка обращения к необъявленной переменной UnknownVariable в Eclipse IDE" />
+</p>
+
+Результат преобразования EDTL в LTL: сформированный CSV-файл в текстовом редакторе Eclipse.
+
+<p align="center">
+  <a href="assets/desktop-ltl.png">
+    <img src="assets/desktop-ltl.png" alt="CSV с формулами LTL, сформированный из Motor.edtl" />
+  </a>
+</p>
 
 ### Веб-версия — Eclipse Theia
 
-Редактирование спецификации
+Редактирование спецификации.
 
 <p align="center">
-  <img src="assets/ide-editor.webp" alt="Редактор спецификации EDTL в Eclipse Theia" />
+  <img src="assets/web-editor.webp" alt="Редактор спецификации EDTL в Eclipse Theia" />
 </p>
 
-Диагностика ошибок
+Диагностика неизвестного идентификатора.
 
 <p align="center">
-  <img src="assets/ide-diagnostics.webp" alt="Диагностика неизвестного идентификатора в спецификации EDTL" />
+  <img src="assets/web-diagnostics.webp" alt="Диагностика ошибки в Eclipse Theia" />
 </p>
 
-Результат преобразования EDTL в LTL
+Результат преобразования EDTL в LTL.
 
 <p align="center">
-  <img src="assets/ide-ltl.png" alt="Пример сформированного CSV с LTL-формулами в предыдущей сборке" />
+  <a href="assets/web-ltl.png">
+    <img src="assets/web-ltl.png" alt="CSV с результатом преобразования EDTL в LTL в Eclipse Theia" />
+  </a>
 </p>
+
+На иллюстрациях веб-среды представлена предыдущая рабочая сборка; имена выходных файлов в v0.2 отличаются.
 
 ### Создание первой спецификации
 
-1. Откройте веб-среду или запущенный экземпляр Eclipse IDE.
-2. Создайте новый файл с расширением `.edtl`.
-3. Напишите своё требование или скопируйте пример из раздела «Структура языка».
-4. Сохраните файл (`Ctrl+S`).
-5. Убедитесь в отсутствии ошибок в редакторе. В Eclipse при необходимости выполните Project → Build Project.
-6. Откройте каталог `src-gen` (в Eclipse — внутри проекта, содержащего спецификацию).
-7. Откройте сформированный файл `.ltl.csv`.
+1. В настольной версии создайте обычный проект через File → New → Project → General → Project, например `EDTL_Example`. В веб-версии откройте или создайте рабочую папку.
+2. Создайте файл `Motor.edtl`. В Eclipse при первом открытии подтвердите добавление Xtext nature либо выберите Configure → Add Xtext Nature в контекстном меню проекта.
+3. Скопируйте пример из раздела «Структура языка» и сохраните файл (Ctrl+S).
+4. Убедитесь, что в редакторе нет ошибок. В Eclipse при необходимости выполните Project → Build Project.
+5. Откройте каталог `src-gen` и сформированный файл с расширением `.ltl.csv`. Имя выходного файла содержит SHA-256 URI исходного ресурса, поэтому оно может быть длинным. В Eclipse каталог находится внутри проекта, содержащего спецификацию. Чтобы прочитать CSV непосредственно в Eclipse, выберите Open With → Text Editor.
 
-Статус `VALID` означает успешное прохождение статического анализа и преобразование спецификации в LTL.
+CSV содержит атрибуты требования, исходную LTL-формулу, формулу после подстановки и пропозициональную LTL-формулу, атомарные предикаты, ограничения на события, SHA-256 исходного текста, статус и диагностическую информацию. Статус `VALID` означает успешное прохождение статического анализа и преобразование спецификации в LTL; он не является результатом проверки поведения системы управления.
 
+При просмотре CSV в Excel используйте Данные → Из текста/CSV и выберите кодировку UTF-8 и разделитель «запятая».
