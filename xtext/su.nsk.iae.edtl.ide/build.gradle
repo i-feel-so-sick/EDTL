@@ -1,0 +1,33 @@
+dependencies {
+    api project(':su.nsk.iae.edtl')
+    api "org.eclipse.xtext:org.eclipse.xtext.ide:${xtextVersion}"
+    api "org.eclipse.xtext:org.eclipse.xtext.xbase.ide:${xtextVersion}"
+}
+
+apply plugin: 'application'
+apply plugin: 'com.gradleup.shadow'
+application {
+    mainClass = 'org.eclipse.xtext.ide.server.ServerLauncher'
+}
+
+shadowJar {
+    configurations = [project.configurations.runtimeClasspath]
+    exclude('META-INF/INDEX.LIST', 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'schema/*',
+        '.options', '.api_description', '*.profile', '*.html', 'about.*', 'about_files/*',
+        'plugin.xml', 'systembundle.properties', 'profile.list')
+    archiveClassifier = 'ls'
+    archiveFileName = 'edtl-language-server.jar'
+    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    manifest {
+        attributes 'Main-Class': application.mainClass.get()
+    }
+    append('plugin.properties')
+    mergeServiceFiles()
+}
+
+eclipseClasspath.enabled = false
+cleanEclipseClasspath.enabled = false
+
+tasks.matching { it.name in ["compileJava", "compileTestJava", "processResources", "processTestResources"] }.configureEach {
+    dependsOn(":su.nsk.iae.edtl:generateXtextLanguage")
+}

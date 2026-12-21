@@ -1,0 +1,14 @@
+services:
+  edtl:
+    build: .
+    image: edtl:local
+    container_name: edtl
+    environment:
+      JAVA_TOOL_OPTIONS: "${EDTL_JAVA_OPTIONS:-}"
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - edtl-workspaces:/workspace
+volumes:
+  edtl-workspaces:
+    name: edtl-workspaces

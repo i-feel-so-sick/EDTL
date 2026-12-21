@@ -1,0 +1,48 @@
+{
+  "name": "edtl-language",
+  "displayName": "EDTL Language Support",
+  "description": "Event-Driven Temporal Logic — language server and syntax highlighting",
+  "publisher": "iae-sbras",
+  "version": "1.0.0",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages"
+  ],
+  "main": "./extension.cjs",
+  "activationEvents": [
+    "onLanguage:edtl"
+  ],
+  "extensionKind": [
+    "workspace"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "edtl",
+        "aliases": [
+          "EDTL",
+          "Event-Driven Temporal Logic"
+        ],
+        "extensions": [
+          ".edtl"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "edtl",
+        "scopeName": "source.edtl",
+        "path": "./syntaxes/edtl.tmLanguage.json"
+      }
+    ]
+  },
+  "dependencies": {
+    "vscode-languageclient": "9.0.1"
+  },
+  "scripts": {
+    "test": "node --test test/syntax.test.cjs"
+  }
+}

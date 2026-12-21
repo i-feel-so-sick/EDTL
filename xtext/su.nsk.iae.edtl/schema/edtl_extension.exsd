@@ -1,0 +1,75 @@
+<?xml version='1.0' encoding='UTF-8'?>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" targetNamespace="su.nsk.iae.edtl">
+    <annotation>
+        <appinfo>
+            <meta.schema plugin="su.nsk.iae.edtl" id="edtl_extension" name="EDTL Generator Extension"/>
+        </appinfo>
+        <documentation>Registers an optional EDTL generator. Generators receive a private model copy and staged output access; enable only trusted implementations.</documentation>
+    </annotation>
+    <element name="extension">
+        <annotation>
+            <appinfo>
+                <meta.element/>
+            </appinfo>
+        </annotation>
+        <complexType>
+            <choice>
+                <element ref="client" minOccurs="1" maxOccurs="unbounded"/>
+            </choice>
+            <attribute name="point" type="string" use="required">
+                <annotation>
+                    <documentation>The fully qualified extension point identifier su.nsk.iae.edtl.edtl_extension.</documentation>
+                </annotation>
+            </attribute>
+            <attribute name="id" type="string">
+                <annotation>
+                    <documentation>An optional identifier for this extension contribution.</documentation>
+                </annotation>
+            </attribute>
+            <attribute name="name" type="string">
+                <annotation>
+                    <documentation>An optional display name for this extension contribution.</documentation>
+                    <appinfo>
+                        <meta.attribute translatable="true"/>
+                    </appinfo>
+                </annotation>
+            </attribute>
+        </complexType>
+    </element>
+    <element name="client">
+        <complexType>
+            <attribute name="class" type="string" use="required">
+                <annotation>
+                    <documentation>Fully qualified name of a trusted class implementing IEdtlGenerator.</documentation>
+                    <appinfo>
+                        <meta.attribute kind="java" basedOn=":su.nsk.iae.edtl.generator.IEdtlGenerator"/>
+                    </appinfo>
+                </annotation>
+            </attribute>
+        </complexType>
+    </element>
+    <annotation>
+        <appinfo>
+            <meta.section type="since"/>
+        </appinfo>
+        <documentation>Available in EDTL v0.2 (component version 1.0.0).</documentation>
+    </annotation>
+    <annotation>
+        <appinfo>
+            <meta.section type="examples"/>
+        </appinfo>
+        <documentation>Register a client element with its class attribute set to the fully qualified name of an implementation of IEdtlGenerator. Enable that class using the edtl.generators JVM property.</documentation>
+    </annotation>
+    <annotation>
+        <appinfo>
+            <meta.section type="apiinfo"/>
+        </appinfo>
+        <documentation>Implement su.nsk.iae.edtl.generator.IEdtlGenerator. Implement ISemanticGenerator to receive the normalized semantic model as well.</documentation>
+    </annotation>
+    <annotation>
+        <appinfo>
+            <meta.section type="implementation"/>
+        </appinfo>
+        <documentation>The built-in LTL generator runs independently of optional extensions. Optional extension output is staged and published only after successful completion.</documentation>
+    </annotation>
+</schema>

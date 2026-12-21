@@ -1,0 +1,52 @@
+module su.nsk.iae.edtl.GenerateEdtl
+
+import org.eclipse.xtext.xtext.generator.*
+import org.eclipse.xtext.xtext.generator.model.project.*
+
+var rootPath = ".."
+
+Workflow {
+
+    component = XtextGenerator {
+        configuration = {
+            project = StandardProjectConfig {
+                baseName = "su.nsk.iae.edtl"
+                rootPath = rootPath
+                runtimeTest = {
+                    enabled = true
+                }
+                eclipsePlugin = {
+                    enabled = true
+                }
+                eclipsePluginTest = {
+                    enabled = false
+                }
+                createEclipseMetaData = false
+            }
+            code = {
+                encoding = "UTF-8"
+                lineDelimiter = "\n"
+                fileHeader = ""
+                preferXtendStubs = false
+            }
+        }
+        language = StandardLanguage {
+            name = "su.nsk.iae.edtl.Edtl"
+            fileExtensions = "edtl"
+
+            serializer = {
+                generateStub = false
+            }
+            validator = {
+                generateDeprecationValidation = true
+                generateXtendStub = false
+            }
+            generator = {
+                generateXtendStub = false
+            }
+            junitSupport = {
+                junitVersion = "6"
+            }
+        }
+    }
+}

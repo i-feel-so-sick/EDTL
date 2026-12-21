@@ -1,0 +1,50 @@
+dependencies {
+    api "org.eclipse.xtext:org.eclipse.xtext:${xtextVersion}"
+    api "org.eclipse.xtext:org.eclipse.xtext.xbase:${xtextVersion}"
+}
+configurations {
+    mwe2 {
+        extendsFrom compileClasspath
+    }
+}
+
+dependencies {
+    mwe2 'org.eclipse.emf:org.eclipse.emf.mwe2.launch'
+    mwe2 "org.eclipse.xtext:org.eclipse.xtext.common.types:${xtextVersion}"
+    mwe2 "org.eclipse.xtext:org.eclipse.xtext.xtext.generator:${xtextVersion}"
+    mwe2 "org.eclipse.xtext:org.eclipse.xtext.xtext.generator.dependencies:${xtextVersion}"
+}
+
+tasks.register('generateXtextLanguage', JavaExec) {
+    mainClass = 'org.eclipse.emf.mwe2.launch.runtime.Mwe2Launcher'
+    classpath = configurations.mwe2
+    inputs.file "src/su/nsk/iae/edtl/GenerateEdtl.mwe2"
+    inputs.file "src/su/nsk/iae/edtl/Edtl.xtext"
+    outputs.dir "src-gen"
+    outputs.dir "model/generated"
+    outputs.dir "${rootDir}/su.nsk.iae.edtl.ide/src-gen"
+    outputs.dir "${rootDir}/su.nsk.iae.edtl.tests/src-gen"
+    outputs.dir "${rootDir}/su.nsk.iae.edtl.ui/src-gen"
+    args += "src/su/nsk/iae/edtl/GenerateEdtl.mwe2"
+    args += "-p"
+    args += "rootPath=${rootDir.absolutePath.replace('\\', '/')}"
+}
+
+tasks.named('processResources') {
+    dependsOn('generateXtextLanguage')
+}
+tasks.named('compileJava') {
+    dependsOn('generateXtextLanguage')
+}
+tasks.named('clean') {
+    doLast {
+        delete file('src-gen'), file('model/generated')
+        ['ide', 'tests', 'ui'].each {
+            delete rootProject.file("su.nsk.iae.edtl.${it}/src-gen")
+        }
+    }
+}
+eclipse.classpath.plusConfigurations += [configurations.mwe2]
+
+eclipseClasspath.enabled = false
+cleanEclipseClasspath.enabled = false

@@ -1,0 +1,85 @@
+{
+  "name": "EDTL",
+  "scopeName": "source.edtl",
+  "fileTypes": [
+    "edtl"
+  ],
+  "patterns": [
+    {
+      "name": "comment.line.double-slash.edtl",
+      "match": "//.*$"
+    },
+    {
+      "name": "comment.block.edtl",
+      "begin": "/\\*",
+      "end": "\\*/"
+    },
+    {
+      "name": "comment.block.edtl",
+      "begin": "\\(\\*",
+      "end": "\\*\\)"
+    },
+    {
+      "name": "string.quoted.double.edtl",
+      "begin": "\"",
+      "end": "\"",
+      "patterns": [
+        {
+          "name": "constant.character.escape.edtl",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "string.quoted.single.edtl",
+      "begin": "'",
+      "end": "'",
+      "patterns": [
+        {
+          "name": "constant.character.escape.edtl",
+          "match": "\\\\."
+        }
+      ]
+    },
+    {
+      "name": "constant.numeric.time.edtl",
+      "match": "\\bT#[0-9]+(?:ms|us|ns|d|h|m|s)(?:_?[0-9]+(?:ms|us|ns|d|h|m|s))*\\b"
+    },
+    {
+      "name": "variable.other.direct.edtl",
+      "match": "(?<![A-Za-z0-9_])%[IQM][XBWDL][0-7](?:\\.[0-7])*(?![A-Za-z0-9_.])"
+    },
+    {
+      "name": "constant.numeric.decimal.edtl",
+      "match": "\\b[0-9]+\\b"
+    },
+    {
+      "name": "constant.language.boolean.edtl",
+      "match": "\\b(?:TRUE|FALSE)\\b"
+    },
+    {
+      "name": "keyword.other.edtl",
+      "match": "\\bNL:"
+    },
+    {
+      "name": "keyword.other.edtl",
+      "match": "\\b(?:ABBR|END_ABBR|MACROS|END_MACROS|REQ|TRIGGER|INVARIANT|FINAL|DELAY|REACTION|RELEASE|END_REQ)\\b"
+    },
+    {
+      "name": "storage.type.edtl",
+      "match": "\\b(?:BOOL|INT)\\b"
+    },
+    {
+      "name": "keyword.other.edtl",
+      "match": "\\b(?:INPUT_PORTS_COUNTER|OUTPUT_PORTS_COUNTER|AT|VAR_INPUT|VAR_OUTPUT|VAR_INIT|END_VAR|INTERVAL)\\b"
+    },
+    {
+      "name": "keyword.operator.edtl",
+      "match": "\\b(?:OR|XOR|AND|FE|RE|HIGH|LOW|NOT|TAU|MOD)\\b"
+    },
+    {
+      "name": "keyword.operator.edtl",
+      "match": ":=|<=|>=|<>|==|&&|\\|\\||[+*/<>=!-]"
+    }
+  ]
+}
